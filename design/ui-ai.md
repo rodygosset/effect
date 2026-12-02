@@ -562,7 +562,7 @@ import { Geolocation } from "./geolocation.ts" // app service
 
 const SupportConversation = Conversation.make(SupportChat)
 
-const viewMessage = (h: Html.Helper<never>, message: UiMessage<SupportChat>) =>
+const viewMessage = <M>(h: Html.H<M>, message: UiMessage<SupportChat>) =>
   h.div(
     ...message.parts.map((part) => UiMessage.matchPart(part, {
       Text: (p) => StreamingMarkdown.view(h, p),        // block-memoized, re-parses only the tail
